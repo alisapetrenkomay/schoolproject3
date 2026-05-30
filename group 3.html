@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Группа 3 | Системы счисления в цифровых устройствах</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #50C878;
+            --accent-color: #FF6B6B;
+            --dark-color: #2C3E50;
+            --light-color: #ECF0F1;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: var(--gradient-3);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-question {
+            font-size: 1.3rem;
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: white;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .info-box:hover {
+            transform: translateX(10px);
+        }
+
+        .info-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: 'Пример:';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 0 10px 0 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Facts Grid */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .fact-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .fact-item:hover {
+            background: var(--gradient-3);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .fact-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .fact-item:hover i {
+            color: white;
+        }
+
+        /* Icons Grid */
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .icon-item {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .icon-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .icon-item i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .icon-item div {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--gradient-2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 1rem 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+            <li><a href="group3.html" class="active"><i class="fas fa-laptop-code"></i> Группа 3</a></li>
+            <li><a href="all-groups.html"><i class="fas fa-layer-group"></i> Все группы</a></li>
+            <li><a href="conclusions.html"><i class="fas fa-lightbulb"></i> Выводы</a></li>
+            <li><a href="teacher.html"><i class="fas fa-chalkboard-teacher"></i> Учителю</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1><i class="fas fa-microchip"></i> Работа Группы 3</h1>
+        <div class="problem-question">
+            <i class="fas fa-question"></i> Какие системы счисления используются в цифровых устройствах?
+        </div>
+    </section>
+    <!-- Research Methodology Section -->
+<section style="background: white; padding: 3rem 2rem;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Методология исследования</h2>
+        
+        <!-- Goal -->
+        <div class="info-box" style="border-left-color: var(--secondary-color);">
+            <h4><i class="fas fa-bullseye"></i> Цель исследования</h4>
+            <p>Изучить применение систем счисления в цифровой технике.</p>
+        </div>
+
+        <!-- Hypothesis -->
+        <div class="info-box" style="border-left-color: var(--accent-color);">
+            <h4><i class="fas fa-lightbulb"></i> Гипотеза исследования</h4>
+            <p>Цифровые устройства используют <strong>двоичную, восьмеричную и шестнадцатеричную</strong> системы счисления.</p>
+        </div>
+
+        <!-- Plan -->
+        <div class="info-box" style="border-left-color: var(--primary-color);">
+            <h4><i class="fas fa-calendar-alt"></i> План доказательства гипотезы</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                    <strong style="color: var(--primary-color);"><i class="fas fa-week-1"></i> Неделя 1</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.95rem;">Изучение двоичной системы: почему 0 и 1, как записывать числа. Примеры использования двоичной системы в цифровых устройствах.</p>
+                </div>
+                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                    <strong style="color: var(--primary-color);"><i class="fas fa-week-2"></i> Неделя 2</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.95rem;">Изучение восьмеричной и шестнадцатеричной систем: почему они нужны. Освоение переводов между системами.</p>
+                </div>
+                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                    <strong style="color: var(--primary-color);"><i class="fas fa-week-3"></i> Неделя 3</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.95rem;">Поиск примеров в реальных устройствах: анализ кода, цветов, адресов и настроек.</p>
+                </div>
+                <div style="background: var(--light-color); padding: 1rem; border-radius: 8px;">
+                    <strong style="color: var(--primary-color);"><i class="fas fa-week-4"></i> Неделя 4</strong>
+                    <p style="margin-top: 0.5rem; font-size: 0.95rem;">Подготовка сайта «Системы счисления в повседневной жизни» со всей информацией исследований.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Binary System -->
+    <section>
+        <h2 class="section-title"><i class="fas fa-binary"></i> Двоичная система счисления</h2>
+        <div class="info-box">
+            <h4>Основа основ</h4>
+            <p>Все современные компьютеры работают в <strong>двоичной системе</strong> (основание 2). Это связано с тем, что электронные компоненты могут находиться только в двух состояниях:</p>
+            <ul style="margin: 1rem 0; padding-left: 2rem;">
+                <li><strong>0</strong> — нет сигнала (низкое напряжение)</li>
+                <li><strong>1</strong> — есть сигнал (высокое напряжение)</li>
+            </ul>
+        </div>
+
+        <div class="code-block">
+Буква "A" = 01000001
+Число 10 = 1010
+Число 255 = 11111111
+        </div>
+    </section>
+
+    <!-- Octal System -->
+    <section style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 4rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title"><i class="fas fa-hashtag"></i> Восьмеричная система</h2>
+            <div class="info-box">
+                <h4>Основание 8</h4>
+                <p>Используется в программировании, особенно в UNIX-системах для обозначения прав доступа к файлам:</p>
+                <div class="code-block" style="margin-top: 1rem;">
+chmod 755 file.txt (где 7=111, 5=101 в двоичной)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hexadecimal System -->
+    <section>
+        <h2 class="section-title"><i class="fas fa-hashtag"></i> Шестнадцатеричная система</h2>
+        <div class="info-box">
+            <h4>Основание 16</h4>
+            <p><strong>Широко применяется в:</strong></p>
+            <ul style="margin: 1rem 0; padding-left: 2rem;">
+                <li><strong>Web-дизайне:</strong> цвета в формате HEX (#FF5733, #FFFFFF)</li>
+                <li><strong>Программировании:</strong> представление памяти</li>
+                <li><strong>MAC-адресах:</strong> 00:1B:44:11:3A:B7</li>
+                <li><strong>IPv6 адресах:</strong> 2001:0db8:85a3::8a2e:0370:7334</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Interesting Facts -->
+    <section style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 4rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title"><i class="fas fa-star"></i> Интересные факты</h2>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <i class="fas fa-database"></i>
+                    <div><strong>1 байт</strong> = 8 бит = 256 возможных значений (0-255)</div>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-font"></i>
+                    <div>В шестнадцатеричной системе после 9 идут буквы: <strong>A=10, B=11, C=12, D=13, E=14, F=15</strong></div>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-palette"></i>
+                    <div>Цвет <strong>#000000</strong> — чёрный, <strong>#FFFFFF</strong> — белый</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Life -->
+    <section>
+        <h2 class="section-title"><i class="fas fa-globe"></i> Где мы это встречаем каждый день</h2>
+        <div class="icons-grid">
+            <div class="icon-item">
+                <i class="fas fa-mobile-alt"></i>
+                <div><strong>Смартфоны</strong><br>Все данные хранятся в двоичном коде</div>
+            </div>
+            <div class="icon-item">
+                <i class="fas fa-wifi"></i>
+                <div><strong>Интернет</strong><br>IP-адреса, MAC-адреса</div>
+            </div>
+            <div class="icon-item">
+                <i class="fas fa-gamepad"></i>
+                <div><strong>Игры</strong><br>Графика, цвета, координаты</div>
+            </div>
+            <div class="icon-item">
+                <i class="fas fa-credit-card"></i>
+                <div><strong>Банки</strong><br>Шифрование данных</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="all-groups.html" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Посмотреть работы других групп</a>
+            <a href="conclusions.html" class="btn"><i class="fas fa-lightbulb"></i> Перейти к выводам</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Проект "Системы счисления в повседневной жизни" | 8 класс | Группа 3</p>
+    </footer>
+
+</body>
+</html>
